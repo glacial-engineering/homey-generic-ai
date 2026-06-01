@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  </head>
+  <body>
+    <h1 data-i18n="settings.title"></h1>
+
+    <fieldset>
+      <legend data-i18n="settings.connection"></legend>
+
+      <div class="field row">
+        <label for="endpointUrl" data-i18n="settings.endpointUrl"></label>
+        <input id="endpointUrl" type="url" placeholder="https://api.openai.com">
+      </div>
+
+      <div class="field row">
+        <label for="apiKey" data-i18n="settings.apiKey"></label>
+        <input id="apiKey" type="password" placeholder="sk-...">
+      </div>
+
+      <div class="field row">
+        <label for="homeyBaseUrl" data-i18n="settings.homeyBaseUrl"></label>
+        <input id="homeyBaseUrl" type="url" placeholder="https://your-homey">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="settings.completion"></legend>
+
+      <div class="field row">
+        <label for="completionPath" data-i18n="settings.completionPath"></label>
+        <input id="completionPath" type="text" placeholder="/v1/chat/completions">
+      </div>
+
+      <div class="field row">
+        <label for="completionModel" data-i18n="settings.completionModel"></label>
+        <input id="completionModel" type="text" placeholder="gpt-4o-mini">
+      </div>
+
+      <div class="field row">
+        <label for="temperature" data-i18n="settings.temperature"></label>
+        <input id="temperature" type="number" min="0" max="2" step="0.1" placeholder="0.7">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="settings.tts"></legend>
+
+      <div class="field row">
+        <label for="ttsPath" data-i18n="settings.ttsPath"></label>
+        <input id="ttsPath" type="text" placeholder="/v1/audio/speech">
+      </div>
+
+      <div class="field row">
+        <label for="ttsModel" data-i18n="settings.ttsModel"></label>
+        <input id="ttsModel" type="text" placeholder="tts-1">
+      </div>
+
+      <div class="field row">
+        <label for="ttsVoice" data-i18n="settings.ttsVoice"></label>
+        <input id="ttsVoice" type="text" placeholder="alloy">
+      </div>
+
+      <div class="field row">
+        <label for="ttsFormat" data-i18n="settings.ttsFormat"></label>
+        <select id="ttsFormat">
+          <option value="mp3">MP3</option>
+          <option value="opus">Opus</option>
+          <option value="aac">AAC</option>
+          <option value="flac">FLAC</option>
+          <option value="wav">WAV</option>
+          <option value="pcm">PCM</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <button id="save" class="right" data-i18n="settings.save"></button>
+
+    <script type="text/javascript">
+      const settingsKeys = [
+        'endpointUrl',
+        'apiKey',
+        'homeyBaseUrl',
+        'completionPath',
+        'completionModel',
+        'temperature',
+        'ttsPath',
+        'ttsModel',
+        'ttsVoice',
+        'ttsFormat',
+      ];
+
+      function onHomeyReady(Homey) {
+        settingsKeys.forEach((key) => {
+          Homey.get(key, (err, value) => {
+            if (err) return Homey.alert(err);
+            if (value !== null && value !== undefined) document.getElementById(key).value = value;
+          });
+        });
+
+        document.getElementById('save').addEventListener('click', () => {
+          Promise.all(settingsKeys.map((key) => new Promise((resolve, reject) => {
+            const element = document.getElementById(key);
+            const value = element.type === 'number' && element.value !== '' ? Number(element.value) : element.value;
+            Homey.set(key, value, (err) => err ? reject(err) : resolve());
+          })))
+            .then(() => Homey.alert(Homey.__('settings.saved')))
+            .catch((err) => Homey.alert(err));
+        });
+
+        Homey.ready();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "id": "com.glacialengineering.homey.genericai",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "brandColor": "#111827",
+  "name": {
+    "en": "Generic AI"
+  },
+  "description": {
+    "en": "Connect Homey Flows to OpenAI-compatible AI endpoints"
+  },
+  "category": ["tools"],
+  "tags": {
+    "en": ["ai", "openai", "llm", "tts", "automation"]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "permissions": [],
+  "author": {
+    "name": "Glacial Engineering",
+    "email": "github@glacial.engineering"
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "completion",
+        "title": {
+          "en": "Ask AI"
+        },
+        "titleFormatted": {
+          "en": "Ask AI [[text]]"
+        },
+        "hint": {
+          "en": "Sends text to an OpenAI-compatible chat completions endpoint and returns the response as an Advanced Flow token."
+        },
+        "tokens": [
+          {
+            "name": "response",
+            "type": "string",
+            "title": {
+              "en": "Response"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "text",
+            "type": "text",
+            "title": {
+              "en": "Text"
+            },
+            "placeholder": {
+              "en": "What should I ask?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "text_to_speech",
+        "title": {
+          "en": "Create speech"
+        },
+        "titleFormatted": {
+          "en": "Create [[format]] speech from [[text]] with [[voice]]"
+        },
+        "hint": {
+          "en": "Sends text to an OpenAI-compatible speech endpoint, writes the audio to userdata/tts, and returns the file URL as an Advanced Flow token."
+        },
+        "tokens": [
+          {
+            "name": "audio_url",
+            "type": "string",
+            "title": {
+              "en": "Audio URL"
+            }
+          },
+          {
+            "name": "audio_mime_type",
+            "type": "string",
+            "title": {
+              "en": "Audio MIME Type"
+            }
+          },
+          {
+            "name": "audio_format",
+            "type": "string",
+            "title": {
+              "en": "Audio Format"
+            }
+          },
+          {
+            "name": "audio_filename",
+            "type": "string",
+            "title": {
+              "en": "Audio Filename"
+            }
+          }
+        ],
+        "args": [
+          {
+            "name": "text",
+            "type": "text",
+            "title": {
+              "en": "Text"
+            },
+            "placeholder": {
+              "en": "Text to speak"
+            }
+          },
+          {
+            "name": "voice",
+            "type": "dropdown",
+            "title": {
+              "en": "Voice"
+            },
+            "values": [
+              { "id": "alloy", "label": { "en": "Alloy" } },
+              { "id": "david", "label": { "en": "David" } },
+              { "id": "morgan", "label": { "en": "Morgan" } }
+            ]
+          },
+          {
+            "name": "format",
+            "type": "dropdown",
+            "title": {
+              "en": "Format"
+            },
+            "values": [
+              { "id": "mp3", "label": { "en": "MP3" } },
+              { "id": "opus", "label": { "en": "Opus" } },
+              { "id": "aac", "label": { "en": "AAC" } },
+              { "id": "flac", "label": { "en": "FLAC" } },
+              { "id": "wav", "label": { "en": "WAV" } },
+              { "id": "pcm", "label": { "en": "PCM" } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

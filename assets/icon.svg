@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <path d="M250 40 C365 40 460 135 460 250 C460 365 365 460 250 460 C135 460 40 365 40 250 C40 135 135 40 250 40 Z" fill="none" stroke="currentColor" stroke-width="36"/>
+  <path d="M165 260 C165 200 205 160 250 160 C295 160 335 200 335 260 C335 320 295 360 250 360 C205 360 165 320 165 260 Z" fill="currentColor"/>
+  <path d="M250 90 L250 150 M250 350 L250 410 M90 250 L150 250 M350 250 L410 250 M137 137 L179 179 M321 321 L363 363 M363 137 L321 179 M179 321 L137 363" stroke="currentColor" stroke-width="28" stroke-linecap="round"/>
+</svg>

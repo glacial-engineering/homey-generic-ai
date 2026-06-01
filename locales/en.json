@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "title": "Generic AI",
+    "connection": "Connection",
+    "endpointUrl": "Endpoint URL",
+    "apiKey": "API key",
+    "homeyBaseUrl": "Homey base URL",
+    "completion": "Completion",
+    "completionPath": "Completion path",
+    "completionModel": "Completion model",
+    "temperature": "Temperature",
+    "tts": "Text to speech",
+    "ttsPath": "Speech path",
+    "ttsModel": "Speech model",
+    "ttsVoice": "Voice",
+    "ttsFormat": "Audio format",
+    "save": "Save",
+    "saved": "Settings saved"
+  }
+}
