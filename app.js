@@ -27,6 +27,10 @@ class GenericAIApp extends Homey.App {
     this.homey.flow
       .getActionCard('text_to_speech')
       .registerRunListener(async (args) => this.runTextToSpeech(args));
+
+    this.homey.flow
+      .getConditionCard('ai_yes_no')
+      .registerRunListener(async (args) => this.runAiYesNo(args));
   }
 
   async runCompletion(args) {
@@ -57,6 +61,39 @@ class GenericAIApp extends Homey.App {
     return {
       response: text,
     };
+  }
+
+  async runAiYesNo(args) {
+    const settings = this.getSettings();
+    const model = settings.completionModel;
+
+    if (!model) {
+      throw new Error('No completion model configured. Set a default model in app settings.');
+    }
+
+    const fact = args.fact || '';
+    const question = args.question || '';
+    const prompt = `Fact/Scene: ${fact}\n\nQuestion: ${question}\n\nOnly answer yes or no, one word only:`;
+    const data = await this.openAiJson(settings.completionPath || DEFAULT_COMPLETION_PATH, {
+      model,
+      messages: [
+        {
+          role: 'user',
+          content: prompt,
+        },
+      ],
+      temperature: Number(settings.temperature ?? 0.7),
+    });
+
+    const text = data?.choices?.[0]?.message?.content ?? data?.choices?.[0]?.text;
+
+    if (!text) {
+      throw new Error('Completion response did not include choices[0].message.content or choices[0].text.');
+    }
+
+    const answer = text.trim().toLowerCase();
+    this.log(`AI yes/no fact: "${fact}" question: "${question}" => answer: "${answer}"`);
+    return answer.startsWith('yes');
   }
 
   async runTextToSpeech(args) {

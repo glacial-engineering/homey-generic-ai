@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "compatibility": ">=5.0.0",
   "sdk": 3,
-  "platforms": ["local"],
+  "platforms": [
+    "local"
+  ],
   "brandColor": "#111827",
   "name": {
     "en": "Generic AI"
@@ -11,9 +13,17 @@
   "description": {
     "en": "Connect Homey Flows to OpenAI-compatible AI endpoints"
   },
-  "category": ["tools"],
+  "category": [
+    "tools"
+  ],
   "tags": {
-    "en": ["ai", "openai", "llm", "tts", "automation"]
+    "en": [
+      "ai",
+      "openai",
+      "llm",
+      "tts",
+      "automation"
+    ]
   },
   "images": {
     "small": "/assets/images/small.png",
@@ -119,9 +129,24 @@
               "en": "Voice"
             },
             "values": [
-              { "id": "alloy", "label": { "en": "Alloy" } },
-              { "id": "david", "label": { "en": "David" } },
-              { "id": "morgan", "label": { "en": "Morgan" } }
+              {
+                "id": "alloy",
+                "label": {
+                  "en": "Alloy"
+                }
+              },
+              {
+                "id": "david",
+                "label": {
+                  "en": "David"
+                }
+              },
+              {
+                "id": "morgan",
+                "label": {
+                  "en": "Morgan"
+                }
+              }
             ]
           },
           {
@@ -131,13 +156,79 @@
               "en": "Format"
             },
             "values": [
-              { "id": "mp3", "label": { "en": "MP3" } },
-              { "id": "opus", "label": { "en": "Opus" } },
-              { "id": "aac", "label": { "en": "AAC" } },
-              { "id": "flac", "label": { "en": "FLAC" } },
-              { "id": "wav", "label": { "en": "WAV" } },
-              { "id": "pcm", "label": { "en": "PCM" } }
+              {
+                "id": "mp3",
+                "label": {
+                  "en": "MP3"
+                }
+              },
+              {
+                "id": "opus",
+                "label": {
+                  "en": "Opus"
+                }
+              },
+              {
+                "id": "aac",
+                "label": {
+                  "en": "AAC"
+                }
+              },
+              {
+                "id": "flac",
+                "label": {
+                  "en": "FLAC"
+                }
+              },
+              {
+                "id": "wav",
+                "label": {
+                  "en": "WAV"
+                }
+              },
+              {
+                "id": "pcm",
+                "label": {
+                  "en": "PCM"
+                }
+              }
             ]
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "ai_yes_no",
+        "title": {
+          "en": "AI says yes"
+        },
+        "titleFormatted": {
+          "en": "AI says yes to [[question]] given [[fact]]"
+        },
+        "hint": {
+          "en": "Sends a question to an OpenAI-compatible chat completions endpoint and returns true if the AI answers yes."
+        },
+        "args": [
+          {
+            "name": "question",
+            "type": "text",
+            "title": {
+              "en": "Question"
+            },
+            "placeholder": {
+              "en": "Is there a person in the image?"
+            }
+          },
+          {
+            "name": "fact",
+            "type": "text",
+            "title": {
+              "en": "Fact"
+            },
+            "placeholder": {
+              "en": "A person was detected at the front door."
+            }
           }
         ]
       }
