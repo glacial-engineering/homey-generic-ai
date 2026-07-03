@@ -1,6 +1,7 @@
 {
   "settings": {
     "title": "Generic AI",
+    "intro": "Connect Homey Flows to an OpenAI-compatible chat completions and speech endpoint.",
     "connection": "Connection",
     "endpointUrl": "Endpoint URL",
     "apiKey": "API key",
