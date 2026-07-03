@@ -35,6 +35,12 @@
     "name": "Glacial Engineering",
     "email": "github@glacial.engineering"
   },
+  "source": "https://github.com/glacial-engineering/homey-generic-ai",
+  "homepage": "https://github.com/glacial-engineering/homey-generic-ai",
+  "bugs": {
+    "url": "https://github.com/glacial-engineering/homey-generic-ai/issues"
+  },
+  "support": "mailto:github@glacial.engineering",
   "flow": {
     "actions": [
       {
