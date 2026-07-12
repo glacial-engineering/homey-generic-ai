@@ -1,6 +1,6 @@
 {
   "id": "com.glacialengineering.homey.genericai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -130,48 +130,13 @@
           },
           {
             "name": "voice",
-            "type": "dropdown",
+            "type": "autocomplete",
             "title": {
               "en": "Voice"
             },
-            "values": [
-              {
-                "id": "alloy",
-                "label": {
-                  "en": "Alloy"
-                }
-              },
-              {
-                "id": "david",
-                "label": {
-                  "en": "David"
-                }
-              },
-              {
-                "id": "morgan",
-                "label": {
-                  "en": "Morgan"
-                }
-              },
-              {
-                "id": "dana",
-                "label": {
-                  "en": "Dana"
-                }
-              },
-              {
-                "id": "dana_sr",
-                "label": {
-                  "en": "Dana Sr"
-                }
-              },
-              {
-                "id": "obama",
-                "label": {
-                  "en": "Obama"
-                }
-              }
-            ]
+            "placeholder": {
+              "en": "Search voice"
+            }
           },
           {
             "name": "format",

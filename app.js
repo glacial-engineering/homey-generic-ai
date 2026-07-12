@@ -24,9 +24,18 @@ class GenericAIApp extends Homey.App {
       .getActionCard('completion')
       .registerRunListener(async (args) => this.runCompletion(args));
 
-    this.homey.flow
-      .getActionCard('text_to_speech')
-      .registerRunListener(async (args) => this.runTextToSpeech(args));
+    const ttsAction = this.homey.flow.getActionCard('text_to_speech');
+    ttsAction.registerRunListener(async (args) => this.runTextToSpeech(args));
+    ttsAction.registerArgumentAutocompleteListener('voice', async (query, args) => {
+      const voices = this.getTtsVoices();
+      const q = (query || '').toLowerCase();
+      return voices
+        .filter((voice) => {
+          const name = this.humanizeVoice(voice).toLowerCase();
+          return name.includes(q) || voice.toLowerCase().includes(q);
+        })
+        .map((voice) => ({ id: voice, name: this.humanizeVoice(voice) }));
+    });
 
     this.homey.flow
       .getConditionCard('ai_yes_no')
@@ -99,7 +108,8 @@ class GenericAIApp extends Homey.App {
   async runTextToSpeech(args) {
     const settings = this.getSettings();
     const model = settings.ttsModel;
-    const voice = args.voice || settings.ttsVoice;
+    const voiceArg = typeof args.voice === 'string' ? args.voice : args.voice?.id;
+    const voice = voiceArg || settings.ttsVoices[0] || 'alloy';
     const format = args.format || settings.ttsFormat || 'mp3';
 
     if (!model) {
@@ -241,10 +251,33 @@ class GenericAIApp extends Homey.App {
       completionPath: this.homey.settings.get('completionPath') || DEFAULT_COMPLETION_PATH,
       temperature: this.homey.settings.get('temperature'),
       ttsModel: this.homey.settings.get('ttsModel') || 'tts-1',
-      ttsVoice: this.homey.settings.get('ttsVoice') || 'alloy',
+      ttsVoices: this.getTtsVoices(),
       ttsPath: this.homey.settings.get('ttsPath') || DEFAULT_TTS_PATH,
       ttsFormat: this.homey.settings.get('ttsFormat') || 'mp3',
     };
+  }
+
+  getTtsVoices() {
+    const raw = this.homey.settings.get('ttsVoices');
+    if (!raw) return ['alloy'];
+    if (Array.isArray(raw)) return raw;
+    if (typeof raw === 'string') {
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : ['alloy'];
+      } catch (err) {
+        return ['alloy'];
+      }
+    }
+    return ['alloy'];
+  }
+
+  humanizeVoice(voice) {
+    return voice
+      .split(/[\s_]+/)
+      .filter(Boolean)
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   }
 
   normalizeBaseUrl(value) {

@@ -23,7 +23,7 @@ The speech endpoint writes audio files to `/userdata/tts` with timestamp-prefixe
 - Completion model, default `gpt-4o-mini`
 - Speech path, default `/v1/audio/speech`
 - Speech model, default `tts-1`
-- Speech voice, default `alloy`
+- Speech voices, configurable list of voice names (default `alloy`)
 - Speech format, default `mp3`
 
 ## Development

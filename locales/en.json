@@ -13,7 +13,8 @@
     "tts": "Text to speech",
     "ttsPath": "Speech path",
     "ttsModel": "Speech model",
-    "ttsVoice": "Voice",
+    "ttsVoices": "Voices",
+    "addVoice": "Add voice",
     "ttsFormat": "Audio format",
     "save": "Save",
     "saved": "Settings saved"

@@ -146,6 +146,32 @@
       }
       #save:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 
+      .voices-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .voice-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .voice-row input {
+        flex: 1;
+      }
+      .voice-row button {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #addTtsVoice {
+        margin-top: 8px;
+        height: 38px;
+      }
+
       @media (max-width: 620px) {
         #save { width: 100%; }
       }
@@ -207,8 +233,9 @@
         </div>
 
         <div class="field">
-          <label for="ttsVoice" data-i18n="settings.ttsVoice"></label>
-          <input id="ttsVoice" type="text" placeholder="alloy">
+          <label for="ttsVoices" data-i18n="settings.ttsVoices"></label>
+          <div id="ttsVoices" class="voices-list"></div>
+          <button class="action" id="addTtsVoice" type="button" data-i18n="settings.addVoice"></button>
         </div>
 
         <div class="field">
@@ -239,9 +266,47 @@
         'temperature',
         'ttsPath',
         'ttsModel',
-        'ttsVoice',
         'ttsFormat',
       ];
+
+      const DEFAULT_VOICES = ['alloy'];
+      const voicesList = document.getElementById('ttsVoices');
+
+      function renderVoices(voices) {
+        voicesList.innerHTML = '';
+        voices.forEach((voice) => addVoiceRow(voice));
+      }
+
+      function addVoiceRow(voice) {
+        const row = document.createElement('div');
+        row.className = 'voice-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'voice-name';
+        input.value = voice;
+        input.placeholder = 'voice_name';
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'action remove-voice';
+        removeBtn.textContent = 'x';
+        removeBtn.addEventListener('click', () => row.remove());
+
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        voicesList.appendChild(row);
+      }
+
+      function getVoiceNames() {
+        return Array.from(voicesList.querySelectorAll('.voice-name'))
+          .map((input) => input.value.trim().toLowerCase().replace(/\s+/g, '_'))
+          .filter((v) => v.length > 0);
+      }
+
+      function hasDuplicateVoices(voices) {
+        return new Set(voices).size !== voices.length;
+      }
 
       function onHomeyReady(Homey) {
         settingsKeys.forEach((key) => {
@@ -251,14 +316,46 @@
           });
         });
 
+        Homey.get('ttsVoices', (err, value) => {
+          if (err) return Homey.alert(err);
+          let voices = DEFAULT_VOICES;
+          if (value !== null && value !== undefined) {
+            if (Array.isArray(value)) {
+              voices = value;
+            } else if (typeof value === 'string') {
+              try {
+                const parsed = JSON.parse(value);
+                if (Array.isArray(parsed)) voices = parsed;
+              } catch (e) {
+                voices = DEFAULT_VOICES;
+              }
+            }
+          }
+          renderVoices(voices);
+        });
+
+        document.getElementById('addTtsVoice').addEventListener('click', () => {
+          addVoiceRow('');
+          voicesList.querySelector('.voice-name:last-child').focus();
+        });
+
         document.getElementById('save').addEventListener('click', () => {
-          Promise.all(settingsKeys.map((key) => new Promise((resolve, reject) => {
-            const element = document.getElementById(key);
-            const value = element.type === 'number' && element.value !== '' ? Number(element.value) : element.value;
-            Homey.set(key, value, (err) => err ? reject(err) : resolve());
-          })))
-            .then(() => Homey.alert(Homey.__('settings.saved')))
-            .catch((err) => Homey.alert(err));
+          const voiceNames = getVoiceNames();
+          if (hasDuplicateVoices(voiceNames)) {
+            return Homey.alert('Voice names must be distinct');
+          }
+
+          Homey.set('ttsVoices', JSON.stringify(voiceNames), (err) => {
+            if (err) return Homey.alert(err);
+
+            Promise.all(settingsKeys.map((key) => new Promise((resolve, reject) => {
+              const element = document.getElementById(key);
+              const value = element.type === 'number' && element.value !== '' ? Number(element.value) : element.value;
+              Homey.set(key, value, (err) => (err ? reject(err) : resolve()));
+            })))
+              .then(() => Homey.alert(Homey.__('settings.saved')))
+              .catch((err) => Homey.alert(err));
+          });
         });
 
         Homey.ready();
